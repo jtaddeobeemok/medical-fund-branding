@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Direction 3 — Bold Disruptor | The Kidney Cancer Fund</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=General+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: 'General Sans';
+    src: local('General Sans');
+  }
+
+  :root {
+    --black: #0D0D0D;
+    --charcoal: #1A1A1A;
+    --dark-gray: #404040;
+    --electric-blue: #0066FF;
+    --hot-orange: #FF6B2B;
+    --white: #FFFFFF;
+    --mid-gray: #808080;
+    --light-gray: #B3B3B3;
+    
+    --font-display: 'Outfit', sans-serif;
+    --font-body: 'Outfit', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: var(--white);
+    color: var(--black);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 60px;
+  }
+
+  .section {
+    padding: 140px 0;
+    position: relative;
+  }
+
+  .section--charcoal {
+    background: var(--charcoal);
+  }
+
+  .section--white {
+    background: var(--white);
+    color: var(--black);
+  }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--hot-orange);
+    margin-bottom: 48px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 2px;
+    background: var(--hot-orange);
+  }
+
+  .section--white .section-label {
+    color: var(--dark-gray);
+  }
+
+  .section--white .section-label::before {
+    background: var(--electric-blue);
+  }
+
+  .section--dark {
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .section--dark .section-label {
+    color: var(--hot-orange);
+  }
+
+  .section--dark .section-label::before {
+    background: var(--hot-orange);
+  }
+
+  .section--dark .text-body {
+    color: var(--mid-gray);
+  }
+
+  .section--gray {
+    background: #F5F5F5;
+    color: var(--black);
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: 5.5rem;
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+
+  h2 {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 32px;
+  }
+
+  h3 {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .text-large {
+    font-size: 1.2rem;
+    line-height: 1.7;
+    font-weight: 300;
+    max-width: 640px;
+  }
+
+  .text-body {
+    font-size: 1rem;
+    line-height: 1.7;
+    font-weight: 300;
+    max-width: 580px;
+    color: var(--dark-gray);
+  }
+
+  .section--white .text-body {
+    color: var(--dark-gray);
+  }
+
+  .blue { color: var(--electric-blue); }
+  .orange { color: var(--hot-orange); }
+
+  /* ==================== ANIMATIONS ==================== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes lineGrow {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+
+  @keyframes glitchIn {
+    0% { opacity: 0; transform: translateX(-20px) skewX(-5deg); }
+    60% { opacity: 1; transform: translateX(3px) skewX(1deg); }
+    100% { opacity: 1; transform: translateX(0) skewX(0); }
+  }
+
+  .animate {
+    opacity: 0;
+    animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .animate-glitch {
+    opacity: 0;
+    animation: glitchIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .animate--delay-1 { animation-delay: 0.1s; }
+  .animate--delay-2 { animation-delay: 0.2s; }
+  .animate--delay-3 { animation-delay: 0.35s; }
+  .animate--delay-4 { animation-delay: 0.5s; }
+
+  /* ==================== HERO ==================== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background: var(--white);
+  }
+
+  .hero::before {
+    content: 'KCF';
+    position: absolute;
+    top: 50%;
+    right: -5%;
+    transform: translateY(-50%);
+    font-family: var(--font-display);
+    font-size: 28rem;
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    color: rgba(0, 0, 0, 0.03);
+    pointer-events: none;
+    line-height: 1;
+  }
+
+  .hero-direction {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--hot-orange);
+    margin-bottom: 40px;
+  }
+
+  .hero h1 span { display: block; }
+
+  .hero h1 .line-blue {
+    color: var(--electric-blue);
+  }
+
+  .hero-sub {
+    font-family: var(--font-body);
+    font-size: 1.15rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--dark-gray);
+    max-width: 480px;
+    margin-top: 48px;
+  }
+
+  .hero-line {
+    width: 0;
+    height: 2px;
+    background: var(--electric-blue);
+    margin-top: 60px;
+    animation: lineGrow 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
+  }
+
+  /* ==================== STRATEGY ==================== */
+  .strategy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-top: 60px;
+  }
+
+  .strategy-item {
+    border-top: 2px solid rgba(0, 0, 0, 0.06);
+    padding-top: 32px;
+  }
+
+  .section--dark .strategy-item {
+    border-top-color: rgba(255,255,255,0.06);
+  }
+
+  .strategy-number {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--electric-blue);
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+
+  .strategy-item h3 {
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+  }
+
+  .strategy-item p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    font-weight: 300;
+    color: var(--dark-gray);
+  }
+
+  .section--dark .strategy-item p {
+    color: var(--light-gray);
+  }
+
+  /* ==================== LOGO / MONOGRAM SYSTEM ==================== */
+  .monogram {
+    font-family: var(--font-display);
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  .monogram--hero {
+    font-size: 10rem;
+  }
+
+  .monogram--medium {
+    font-size: 5rem;
+  }
+
+  .monogram--small {
+    font-size: 2.5rem;
+  }
+
+  .monogram-stacked {
+    display: flex;
+    flex-direction: column;
+    line-height: 0.82;
+    font-family: var(--font-display);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+  }
+
+  .monogram-stacked--hero {
+    font-size: 7rem;
+  }
+
+  .monogram-stacked--medium {
+    font-size: 4rem;
+  }
+
+  .logo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin-top: 80px;
+  }
+
+  .logo-grid-item {
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    position: relative;
+  }
+
+  .logo-grid-label {
+    position: absolute;
+    bottom: 16px;
+    left: 20px;
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.4;
+  }
+
+  /* Wordmark */
+  .wordmark {
+    text-align: center;
+    margin-top: 40px;
+  }
+
+  .wordmark-name {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+  }
+
+  .wordmark-sub {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+    margin-top: 10px;
+  }
+
+  .lockup {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .lockup-horizontal {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .lockup-horizontal .wordmark {
+    text-align: left;
+    margin-top: 0;
+  }
+
+  .lockup-divider {
+    width: 2px;
+    height: 48px;
+    background: var(--electric-blue);
+  }
+
+  /* Mark explanation */
+  .mark-explain-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-top: 32px;
+    align-items: center;
+  }
+
+  /* Monogram construction grid */
+  .construction-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-top: 80px;
+  }
+
+  .construction-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .construction-label {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+  }
+
+  /* ==================== COLOR PALETTE ==================== */
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+
+  .palette-swatch {
+    aspect-ratio: 1.4;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+    transition: transform 0.2s ease;
+  }
+
+  .palette-swatch:hover {
+    transform: scale(1.02);
+    z-index: 2;
+  }
+
+  .palette-swatch--primary {
+    grid-column: span 2;
+    grid-row: span 2;
+    aspect-ratio: auto;
+  }
+
+  .swatch-name {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    margin-bottom: 4px;
+  }
+
+  .swatch-hex {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 300;
+    opacity: 0.6;
+  }
+
+  .swatch-role {
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.4;
+    position: absolute;
+    top: 20px;
+    left: 24px;
+  }
+
+  /* ==================== TYPOGRAPHY ==================== */
+  .type-specimen { margin-top: 60px; }
+
+  .type-row {
+    border-top: 2px solid rgba(0,0,0,0.05);
+    padding: 48px 0;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 60px;
+    align-items: baseline;
+  }
+
+  .section--dark .type-row {
+    border-top-color: rgba(255,255,255,0.04);
+  }
+
+  .type-meta {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+    line-height: 2;
+  }
+
+  .type-sample-display {
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .type-sample-display-heavy {
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+
+  .type-sample-body {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-weight: 300;
+    line-height: 1.85;
+    color: var(--dark-gray);
+  }
+
+  .type-sample-mono {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 300;
+    line-height: 2;
+    letter-spacing: 0.02em;
+    color: var(--mid-gray);
+  }
+
+  .type-scale {
+    margin-top: 80px;
+  }
+
+  .type-scale-row {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 40px;
+    align-items: baseline;
+    padding: 20px 0;
+    border-top: 1px solid rgba(0,0,0,0.05);
+  }
+
+  .type-scale-label {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: var(--mid-gray);
+  }
+
+  /* ==================== VOICE ==================== */
+  .voice-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-top: 60px;
+  }
+
+  .voice-do {
+    border-top: 3px solid var(--electric-blue);
+    padding-top: 32px;
+  }
+
+  .voice-dont {
+    border-top: 3px solid rgba(0,0,0,0.06);
+    padding-top: 32px;
+  }
+
+  .section--dark .voice-dont {
+    border-top-color: rgba(255,255,255,0.06);
+  }
+
+  .voice-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .voice-do .voice-label { color: var(--electric-blue); }
+  .voice-dont .voice-label { color: var(--mid-gray); }
+
+  .voice-example {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-weight: 300;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    padding-left: 16px;
+    border-left: 2px solid rgba(0,0,0,0.06);
+    color: var(--dark-gray);
+  }
+
+  .section--dark .voice-example {
+    color: var(--light-gray);
+    border-left-color: rgba(255,255,255,0.06);
+  }
+
+  .mission-block {
+    margin-top: 100px;
+    padding: 80px;
+    background: var(--electric-blue);
+    position: relative;
+  }
+
+  .mission-block::after {
+    content: 'KCF';
+    position: absolute;
+    bottom: -20px;
+    right: 40px;
+    font-family: var(--font-display);
+    font-size: 12rem;
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    color: rgba(255,255,255,0.06);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .mission-text {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    max-width: 600px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .mission-label {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 32px;
+  }
+
+  /* ==================== APPLICATIONS ==================== */
+  .applications-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+
+  .app-placeholder {
+    aspect-ratio: 4/3;
+    background: rgba(255,255,255,0.02);
+    border: 1px dashed rgba(255,255,255,0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .app-placeholder-label {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+  }
+
+  /* ==================== FOOTER ==================== */
+  .footer {
+    padding: 60px 0;
+    border-top: 2px solid rgba(0,0,0,0.05);
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-text {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--dark-gray);
+  }
+
+  @media (max-width: 768px) {
+    .container { padding: 0 28px; }
+    .section { padding: 80px 0; }
+    h1 { font-size: 3.5rem; }
+    h2 { font-size: 2rem; }
+    .strategy-grid { grid-template-columns: 1fr; gap: 48px; }
+    .logo-grid { grid-template-columns: repeat(2, 1fr); }
+    .palette-grid { grid-template-columns: 1fr 1fr; }
+    .palette-swatch--primary { grid-column: span 2; }
+    .type-row { grid-template-columns: 1fr; gap: 20px; }
+    .voice-grid { grid-template-columns: 1fr; gap: 48px; }
+    .applications-grid { grid-template-columns: 1fr; }
+    .mark-explain-grid { grid-template-columns: 1fr; }
+    .construction-grid { grid-template-columns: 1fr; }
+    .mission-block { padding: 40px; }
+    .monogram--hero { font-size: 6rem; }
+    .monogram-stacked--hero { font-size: 4rem; }
+    .hero::before { font-size: 14rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-direction animate">Direction 03 of 05</div>
+      <h1>
+        <span class="animate-glitch animate--delay-1">Bold</span>
+        <span class="animate-glitch animate--delay-2 line-blue">Disruptor</span>
+      </h1>
+      <p class="hero-sub animate animate--delay-3">
+        This isn't a charity. This is a fund. You're deploying capital into the Valley of Death like a VC deploys into Series A. Move fast. Fund hard.
+      </p>
+      <div class="hero-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STRATEGIC RATIONALE ==================== -->
+<section class="section section--gray">
+  <div class="container">
+    <div class="section-label">Strategic Rationale</div>
+    <h2>The biotech world<br>should take notice.</h2>
+    <p class="text-large" style="color: var(--dark-gray);">
+      Every other cancer nonprofit looks the same: soft colors, ribbon iconography, photos of hopeful families. This direction rejects all of it. The Kidney Cancer Fund isn't asking for donations — it's deploying strategic capital into the highest-risk, highest-reward phase of drug development. The brand should feel like that. Urgent. Confident. Built for velocity.
+    </p>
+
+    <div class="strategy-grid">
+      <div class="strategy-item">
+        <div class="strategy-number">01</div>
+        <h3>Light-Mode, Bold Energy</h3>
+        <p>The palette is clean and bright but never soft. White space creates tension, not comfort. The bold typography and electric blue accents do the heavy lifting — this brand commands attention through confidence and contrast, not darkness.</p>
+      </div>
+      <div class="strategy-item">
+        <div class="strategy-number">02</div>
+        <h3>Monogram as Mark</h3>
+        <p style="color: var(--dark-gray);">No icons. No kidney shapes. No medical imagery. Just three letters — KCF — set in heavy, geometric type. The monogram IS the brand. It works as a stamp, a watermark, a favicon, a social avatar. It signals that the name is enough.</p>
+      </div>
+      <div class="strategy-item">
+        <div class="strategy-number">03</div>
+        <h3>Venture Energy</h3>
+        <p style="color: var(--dark-gray);">The visual language borrows from the best venture and biotech brands: a16z bio, Arc Institute, Flagship Pioneering. Bold type, tight layouts, electric blue accents. When a researcher sees this brand, they think "these people move fast and write big checks."</p>
+      </div>
+      <div class="strategy-item">
+        <div class="strategy-number">04</div>
+        <h3>Orange as Warning Light</h3>
+        <p style="color: var(--dark-gray);">The kidney cancer color isn't softened here — it's amplified into a hot, urgent orange used sparingly but impossibly. It functions like a notification badge: pay attention, this matters, people's lives are on the line.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== LOGO SYSTEM ==================== -->
+<section class="section section--dark">
+  <div class="container">
+    <div class="section-label">Logo System</div>
+    <h2>Monogram. Wordmark.<br>Nothing else.</h2>
+    <p class="text-body">The identity is built on a typographic monogram — KCF — that functions as the primary mark. No icon, no symbol. The letterform is the brand. Paired with a clean, all-caps wordmark, the system is deliberately reductive.</p>
+  </div>
+
+  <!-- Mark explanation -->
+  <div class="container">
+    <div style="border-top: 2px solid rgba(255,255,255,0.04); padding-top: 60px; margin-top: 60px;">
+      <div class="section-label">The Monogram</div>
+      <div class="mark-explain-grid">
+        <div>
+          <p class="text-large">Three letters. Nine hundred weight. Zero ornamentation.</p>
+          <p class="text-body" style="margin-top: 24px;">The KCF monogram is set in Outfit Black — a geometric sans-serif with extreme weight and tight negative space. The letters are tracked tight enough to almost touch, creating a single unified form rather than three separate characters.</p>
+          <p class="text-body" style="margin-top: 16px;">The monogram works at every scale: carved into concrete at 6 feet or rendered as a 16-pixel favicon. It can be stacked vertically for square formats or run horizontally for letterheads and headers. It doesn't need explanation. It demands recognition.</p>
+        </div>
+        <div style="display: flex; justify-content: center; align-items: center;">
+          <span class="monogram monogram--hero" style="color: rgba(255,255,255,0.06);">KCF</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Monogram construction / variations -->
+  <div class="container">
+    <div style="border-top: 2px solid rgba(255,255,255,0.04); padding-top: 60px; margin-top: 60px;">
+      <div class="section-label">Monogram Variations</div>
+      <div class="construction-grid">
+        <div class="construction-item">
+          <span class="monogram monogram--medium" style="color: var(--white);">KCF</span>
+          <span class="construction-label">Horizontal</span>
+        </div>
+        <div class="construction-item">
+          <div class="monogram-stacked monogram-stacked--medium" style="color: var(--white);">
+            <span>K</span><span>C</span><span>F</span>
+          </div>
+          <span class="construction-label">Stacked</span>
+        </div>
+        <div class="construction-item">
+          <div style="width: 80px; height: 80px; background: var(--electric-blue); display: flex; justify-content: center; align-items: center;">
+            <span class="monogram" style="font-size: 2rem; color: var(--white);">KCF</span>
+          </div>
+          <span class="construction-label">Contained</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Primary lockup -->
+  <div class="container">
+    <div style="border-top: 2px solid rgba(255,255,255,0.04); padding-top: 60px; margin-top: 60px;">
+      <div class="section-label">Primary Lockup</div>
+      <div style="display: flex; justify-content: center; padding: 80px 0;">
+        <div class="lockup">
+          <span class="monogram" style="font-size: 6rem; color: var(--white);">KCF</span>
+          <div class="wordmark">
+            <div class="wordmark-name" style="color: var(--white);">The Kidney Cancer Fund</div>
+            <div class="wordmark-sub">by Beemok Health Labs</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Horizontal lockup -->
+  <div class="container">
+    <div style="border-top: 2px solid rgba(255,255,255,0.04); padding-top: 60px;">
+      <div class="section-label">Horizontal Lockup</div>
+      <div style="display: flex; justify-content: center; padding: 60px 0;">
+        <div class="lockup-horizontal">
+          <span class="monogram monogram--small" style="color: var(--white);">KCF</span>
+          <div class="lockup-divider"></div>
+          <div class="wordmark" style="text-align: left; margin-top: 0;">
+            <div class="wordmark-name" style="font-size: 0.85rem; color: var(--white);">The Kidney Cancer Fund</div>
+            <div class="wordmark-sub" style="font-size: 0.55rem;">by Beemok Health Labs</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mark on backgrounds -->
+  <div class="container">
+    <div style="border-top: 2px solid rgba(255,255,255,0.04); padding-top: 60px; margin-top: 40px;">
+      <div class="section-label">Mark on Backgrounds</div>
+    </div>
+  </div>
+  <div class="container" style="max-width: 1200px; padding: 0;">
+    <div class="logo-grid">
+      <div class="logo-grid-item" style="background: var(--white);">
+        <span class="monogram monogram--small" style="color: var(--black);">KCF</span>
+        <span class="logo-grid-label" style="color: var(--black);">On White</span>
+      </div>
+      <div class="logo-grid-item" style="background: var(--black);">
+        <span class="monogram monogram--small" style="color: var(--white);">KCF</span>
+        <span class="logo-grid-label" style="color: var(--white);">On Black</span>
+      </div>
+      <div class="logo-grid-item" style="background: var(--electric-blue);">
+        <span class="monogram monogram--small" style="color: var(--white);">KCF</span>
+        <span class="logo-grid-label" style="color: var(--white);">On Blue</span>
+      </div>
+      <div class="logo-grid-item" style="background: var(--charcoal);">
+        <span class="monogram monogram--small" style="color: var(--white);">KCF</span>
+        <span class="logo-grid-label" style="color: var(--white);">On Charcoal</span>
+      </div>
+      <div class="logo-grid-item" style="background: var(--hot-orange);">
+        <span class="monogram monogram--small" style="color: var(--white);">KCF</span>
+        <span class="logo-grid-label" style="color: var(--white);">On Orange</span>
+      </div>
+      <div class="logo-grid-item" style="background: #050505;">
+        <span class="monogram monogram--small" style="color: var(--electric-blue);">KCF</span>
+        <span class="logo-grid-label" style="color: var(--white);">Blue on Dark</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== COLOR PALETTE ==================== -->
+<section class="section section--gray">
+  <div class="container">
+    <div class="section-label">Color Palette</div>
+    <h2>White-space dominant.<br>Accents that hit hard.</h2>
+    <p class="text-body">Clean white backgrounds let the typography do the work. Electric blue is the primary accent — confident and institutional. Hot orange is used like a warning light — sparingly but impossible to ignore. The boldness comes from contrast, not darkness.</p>
+  </div>
+
+  <div class="container" style="max-width: 1200px; padding: 0; margin-top: 60px;">
+    <div class="palette-grid">
+      <div class="palette-swatch palette-swatch--primary" style="background: #FFFFFF; color: #0D0D0D; border: 1px solid #E0E0E0;">
+        <span class="swatch-role">Primary — 50%</span>
+        <span class="swatch-name">White</span>
+        <span class="swatch-hex">#FFFFFF</span>
+      </div>
+      <div class="palette-swatch" style="background: #0066FF; color: white;">
+        <span class="swatch-role">Accent — 20%</span>
+        <span class="swatch-name">Electric Blue</span>
+        <span class="swatch-hex">#0066FF</span>
+      </div>
+      <div class="palette-swatch" style="background: #FF6B2B; color: white;">
+        <span class="swatch-role">Signal — 5%</span>
+        <span class="swatch-name">Hot Orange</span>
+        <span class="swatch-hex">#FF6B2B</span>
+      </div>
+      <div class="palette-swatch" style="background: #0D0D0D; color: white;">
+        <span class="swatch-role">Typography — 15%</span>
+        <span class="swatch-name">Near-Black</span>
+        <span class="swatch-hex">#0D0D0D</span>
+      </div>
+      <div class="palette-swatch" style="background: #F5F5F5; color: #0D0D0D;">
+        <span class="swatch-role">Surface</span>
+        <span class="swatch-name">Light Gray</span>
+        <span class="swatch-hex">#F5F5F5</span>
+      </div>
+      <div class="palette-swatch" style="background: #404040; color: white;">
+        <span class="swatch-role">Neutral — 10%</span>
+        <span class="swatch-name">Dark Gray</span>
+        <span class="swatch-hex">#404040</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TYPOGRAPHY ==================== -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">Typography</div>
+    <h2>One family.<br>Maximum range.</h2>
+    <p class="text-body">Outfit carries the entire typographic system — from 900-weight display headlines to 300-weight body copy. A single family creates unity and momentum. JetBrains Mono handles data, labels, and technical content with a coder's precision.</p>
+
+    <div class="type-specimen">
+      <div class="type-row">
+        <div class="type-meta">
+          Outfit<br>
+          Display / Black 900<br>
+          Headlines & Monogram
+        </div>
+        <div>
+          <div class="type-sample-display-heavy">Fund the<br>future now</div>
+        </div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          Outfit<br>
+          Body / Light 300<br>
+          Long-form & UI
+        </div>
+        <div>
+          <div class="type-sample-body">Brilliant scientific discoveries are made in academic labs every day. However, most of these breakthroughs never reach patients. They perish in the Valley of Death — the critical funding gap between a promising idea and the proof-of-concept data needed to attract large-scale commercial investment. This is where we live.</div>
+        </div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          JetBrains Mono<br>
+          Data / Labels / Meta<br>
+          Light 300 — Medium 500
+        </div>
+        <div>
+          <div class="type-sample-mono">
+            SECTION 01 — STRATEGIC RATIONALE<br>
+            Grant Amount: $2,450,000 USD<br>
+            Principal Investigator: Dr. Sarah Chen<br>
+            Phase: Preclinical Development<br>
+            Status: Active — Q3 2025 Review Pending
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="type-scale">
+      <div class="type-scale-row">
+        <span class="type-scale-label">Display</span>
+        <span style="font-family: var(--font-display); font-size: 3rem; font-weight: 900; letter-spacing: -0.04em; text-transform: uppercase;">Deploy Capital</span>
+      </div>
+      <div class="type-scale-row">
+        <span class="type-scale-label">H1</span>
+        <span style="font-family: var(--font-display); font-size: 2.25rem; font-weight: 700; letter-spacing: -0.03em;">Strategic Focus Areas</span>
+      </div>
+      <div class="type-scale-row">
+        <span class="type-scale-label">H2</span>
+        <span style="font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em;">Investment Criteria</span>
+      </div>
+      <div class="type-scale-row">
+        <span class="type-scale-label">H3</span>
+        <span style="font-family: var(--font-display); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;">Proof-of-Concept Studies</span>
+      </div>
+      <div class="type-scale-row">
+        <span class="type-scale-label">Body</span>
+        <span style="font-family: var(--font-body); font-size: 1rem; font-weight: 300; color: var(--dark-gray);">Our mission is to be the catalyst that bridges the gap between discovery and delivery.</span>
+      </div>
+      <div class="type-scale-row">
+        <span class="type-scale-label">Caption</span>
+        <span style="font-family: var(--font-mono); font-size: 0.7rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid-gray);">Figure 3.2 — Phase II Clinical Outcomes</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== VOICE & FEEL ==================== -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">Voice & Tone</div>
+    <h2>Short sentences.<br>Big conviction.</h2>
+    <p class="text-body">The voice is a founder on stage at a biotech conference. Declarative. Unapologetic. Every sentence could be a slide. We don't hedge. We don't soften. We fund the science that will end kidney cancer, and we say that plainly.</p>
+
+    <div class="voice-grid">
+      <div class="voice-do">
+        <div class="voice-label">This sounds like us</div>
+        <div class="voice-example">"We fund the highest-risk phase of drug development. The phase where everyone else walks away."</div>
+        <div class="voice-example">"Translational research. Preclinical development. This is where we live."</div>
+        <div class="voice-example">"$2.4M into proof-of-concept. That's not a donation. That's a bet on the future."</div>
+      </div>
+      <div class="voice-dont">
+        <div class="voice-label">This doesn't sound like us</div>
+        <div class="voice-example">"We are proud to support the important work of kidney cancer researchers around the world."</div>
+        <div class="voice-example">"With the generous contributions of our donors, we continue to make strides."</div>
+        <div class="voice-example">"Our holistic approach to philanthropic investment creates meaningful impact across the ecosystem."</div>
+      </div>
+    </div>
+
+    <div class="mission-block">
+      <div class="mission-label">Our Mission</div>
+      <div class="mission-text">Catalyze research. Accelerate collaboration. Cure kidney cancer.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== APPLICATIONS ==================== -->
+<section class="section section--gray">
+  <div class="container">
+    <div class="section-label">Applications</div>
+    <h2>In the world.</h2>
+    <p class="text-body">Placeholder area for mockups — business cards, letterhead, website, presentation decks, grant documentation.</p>
+
+    <div class="applications-grid">
+      <div class="app-placeholder" style="background: rgba(0,0,0,0.02); border-color: rgba(0,0,0,0.08);">
+        <svg width="24" height="24" fill="none" stroke="rgba(0,0,0,0.2)" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/></svg>
+        <span class="app-placeholder-label" style="color: var(--dark-gray);">Business Card</span>
+      </div>
+      <div class="app-placeholder" style="background: rgba(0,0,0,0.02); border-color: rgba(0,0,0,0.08);">
+        <svg width="24" height="24" fill="none" stroke="rgba(0,0,0,0.2)" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/></svg>
+        <span class="app-placeholder-label" style="color: var(--dark-gray);">Pitch Deck</span>
+      </div>
+      <div class="app-placeholder" style="background: rgba(0,0,0,0.02); border-color: rgba(0,0,0,0.08);">
+        <svg width="24" height="24" fill="none" stroke="rgba(0,0,0,0.2)" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/></svg>
+        <span class="app-placeholder-label" style="color: var(--dark-gray);">Website Hero</span>
+      </div>
+      <div class="app-placeholder" style="background: rgba(0,0,0,0.02); border-color: rgba(0,0,0,0.08);">
+        <svg width="24" height="24" fill="none" stroke="rgba(0,0,0,0.2)" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/></svg>
+        <span class="app-placeholder-label" style="color: var(--dark-gray);">Social Avatar</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-text">The Kidney Cancer Fund — Brand Identity Direction 03</span>
+      <span class="footer-text">Confidential — Beemok Health Labs</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

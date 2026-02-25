@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Direction 1 — Clinical Precision | The Kidney Cancer Fund</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,300;1,400&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0A1628;
+    --navy-mid: #121D3E;
+    --clinical-blue: #2563EB;
+    --signal-orange: #F97316;
+    --white: #FFFFFF;
+    --cool-gray: #94A3B8;
+    --light-wash: #F1F5F9;
+    --off-white: #E2E8F0;
+    
+    --font-display: 'DM Sans', sans-serif;
+    --font-body: 'Source Sans 3', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ==================== UTILITY ==================== */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 60px;
+  }
+
+  .section {
+    padding: 140px 0;
+    position: relative;
+  }
+
+  .section--light {
+    background: var(--white);
+    color: var(--navy);
+  }
+
+  .section--wash {
+    background: var(--light-wash);
+    color: var(--navy);
+  }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 300;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--cool-gray);
+    margin-bottom: 48px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--signal-orange);
+  }
+
+  .section--light .section-label,
+  .section--wash .section-label {
+    color: var(--cool-gray);
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: 4.5rem;
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 40px;
+  }
+
+  h2 {
+    font-family: var(--font-display);
+    font-size: 2.8rem;
+    font-weight: 300;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 32px;
+  }
+
+  h3 {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .text-large {
+    font-size: 1.25rem;
+    line-height: 1.7;
+    font-weight: 300;
+    max-width: 640px;
+  }
+
+  .text-body {
+    font-size: 1rem;
+    line-height: 1.7;
+    font-weight: 300;
+    max-width: 580px;
+    color: var(--cool-gray);
+  }
+
+  .section--light .text-body,
+  .section--wash .text-body {
+    color: #64748B;
+  }
+
+  .orange {
+    color: var(--signal-orange);
+  }
+
+  .blue {
+    color: var(--clinical-blue);
+  }
+
+  /* ==================== ANIMATIONS ==================== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes lineGrow {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .animate {
+    opacity: 0;
+    animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .animate--delay-1 { animation-delay: 0.15s; }
+  .animate--delay-2 { animation-delay: 0.3s; }
+  .animate--delay-3 { animation-delay: 0.45s; }
+  .animate--delay-4 { animation-delay: 0.6s; }
+  .animate--delay-5 { animation-delay: 0.75s; }
+
+  /* ==================== HERO ==================== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px;
+    right: -200px;
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    border: 1px solid rgba(37, 99, 235, 0.08);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -300px;
+    right: -100px;
+    width: 800px;
+    height: 800px;
+    border-radius: 50%;
+    border: 1px solid rgba(37, 99, 235, 0.05);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-direction {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--signal-orange);
+    margin-bottom: 40px;
+  }
+
+  .hero h1 span {
+    display: block;
+  }
+
+  .hero h1 .line-thin {
+    font-weight: 300;
+    color: var(--cool-gray);
+  }
+
+  .hero-sub {
+    font-family: var(--font-body);
+    font-size: 1.15rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--cool-gray);
+    max-width: 520px;
+    margin-top: 48px;
+  }
+
+  .hero-line {
+    width: 0;
+    height: 1px;
+    background: var(--signal-orange);
+    margin-top: 60px;
+    animation: lineGrow 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.8s forwards;
+  }
+
+  /* ==================== STRATEGY ==================== */
+  .strategy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-top: 60px;
+  }
+
+  .strategy-item {
+    border-top: 1px solid rgba(148, 163, 184, 0.15);
+    padding-top: 32px;
+  }
+
+  .section--light .strategy-item {
+    border-top-color: rgba(10, 22, 40, 0.1);
+  }
+
+  .strategy-number {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--signal-orange);
+    margin-bottom: 20px;
+  }
+
+  .strategy-item h3 {
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+  }
+
+  .strategy-item p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    font-weight: 300;
+    color: var(--cool-gray);
+  }
+
+  .section--light .strategy-item p {
+    color: #64748B;
+  }
+
+  /* ==================== LOGO SYSTEM ==================== */
+  .logo-hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 100px 0;
+  }
+
+  .logo-mark {
+    position: relative;
+    width: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .logo-mark-lg {
+    width: 180px;
+  }
+
+  .logo-circle-top {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--navy);
+    position: relative;
+    z-index: 2;
+  }
+
+  .logo-circle-bottom {
+    width: 108%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--navy);
+    margin-top: -18%;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Knockout intersection using clip-path */
+  .logo-knockout {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+  }
+
+  /* Light background versions */
+  .logo-on-light .logo-circle-top,
+  .logo-on-light .logo-circle-bottom {
+    background: var(--navy);
+  }
+
+  .logo-on-dark .logo-circle-top,
+  .logo-on-dark .logo-circle-bottom {
+    background: var(--white);
+  }
+
+  .logo-on-blue .logo-circle-top,
+  .logo-on-blue .logo-circle-bottom {
+    background: var(--white);
+  }
+
+  .logo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin-top: 80px;
+  }
+
+  .logo-grid-item {
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    position: relative;
+  }
+
+  .logo-grid-item--white { background: var(--white); }
+  .logo-grid-item--navy { background: var(--navy); }
+  .logo-grid-item--blue { background: var(--clinical-blue); }
+  .logo-grid-item--wash { background: var(--light-wash); }
+  .logo-grid-item--dark { background: #060D1A; }
+  .logo-grid-item--orange { background: var(--signal-orange); }
+
+  .logo-grid-label {
+    position: absolute;
+    bottom: 16px;
+    left: 20px;
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.4;
+  }
+
+  .logo-grid-item--white .logo-grid-label,
+  .logo-grid-item--wash .logo-grid-label { color: var(--navy); }
+  .logo-grid-item--navy .logo-grid-label,
+  .logo-grid-item--blue .logo-grid-label,
+  .logo-grid-item--dark .logo-grid-label,
+  .logo-grid-item--orange .logo-grid-label { color: var(--white); }
+
+  /* SVG Logo */
+  .logo-svg {
+    width: 80px;
+    height: auto;
+  }
+
+  .logo-svg--large {
+    width: 120px;
+  }
+
+  /* Wordmark lockup */
+  .wordmark {
+    text-align: center;
+    margin-top: 40px;
+  }
+
+  .wordmark-name {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .wordmark-sub {
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 300;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--cool-gray);
+    margin-top: 8px;
+  }
+
+  /* Full lockup */
+  .lockup {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .lockup-horizontal {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .lockup-horizontal .wordmark {
+    text-align: left;
+    margin-top: 0;
+  }
+
+  .lockup-divider {
+    width: 1px;
+    height: 48px;
+    background: rgba(148, 163, 184, 0.3);
+  }
+
+  /* ==================== COLOR PALETTE ==================== */
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+
+  .palette-swatch {
+    aspect-ratio: 1.4;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+    transition: transform 0.3s ease;
+  }
+
+  .palette-swatch:hover {
+    transform: scale(1.02);
+    z-index: 2;
+  }
+
+  .palette-swatch--primary {
+    grid-column: span 2;
+    grid-row: span 2;
+    aspect-ratio: auto;
+  }
+
+  .swatch-name {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+
+  .swatch-hex {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    opacity: 0.6;
+  }
+
+  .swatch-role {
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.4;
+    position: absolute;
+    top: 20px;
+    left: 24px;
+  }
+
+  /* ==================== TYPOGRAPHY ==================== */
+  .type-specimen {
+    margin-top: 60px;
+  }
+
+  .type-row {
+    border-top: 1px solid rgba(148, 163, 184, 0.1);
+    padding: 48px 0;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 60px;
+    align-items: baseline;
+  }
+
+  .section--light .type-row {
+    border-top-color: rgba(10, 22, 40, 0.08);
+  }
+
+  .type-meta {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cool-gray);
+    line-height: 2;
+  }
+
+  .type-sample-display {
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  .type-sample-display-bold {
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  .type-sample-body {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+
+  .type-sample-mono {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 300;
+    line-height: 2;
+    letter-spacing: 0.02em;
+  }
+
+  .type-scale {
+    margin-top: 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .type-scale-row {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 40px;
+    align-items: baseline;
+    padding: 20px 0;
+    border-top: 1px solid rgba(148, 163, 184, 0.08);
+  }
+
+  .type-scale-label {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: var(--cool-gray);
+  }
+
+  /* ==================== VOICE ==================== */
+  .voice-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-top: 60px;
+  }
+
+  .voice-do, .voice-dont {
+    padding-top: 32px;
+  }
+
+  .voice-do {
+    border-top: 2px solid var(--clinical-blue);
+  }
+
+  .voice-dont {
+    border-top: 2px solid rgba(148, 163, 184, 0.2);
+  }
+
+  .voice-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .voice-do .voice-label { color: var(--clinical-blue); }
+  .voice-dont .voice-label { color: var(--cool-gray); }
+
+  .voice-example {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-weight: 300;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    padding-left: 16px;
+    border-left: 1px solid rgba(148, 163, 184, 0.15);
+  }
+
+  .mission-block {
+    margin-top: 100px;
+    padding: 80px;
+    border: 1px solid rgba(37, 99, 235, 0.15);
+    position: relative;
+  }
+
+  .mission-block::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 80px;
+    height: 1px;
+    background: var(--signal-orange);
+  }
+
+  .mission-text {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 300;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    max-width: 700px;
+  }
+
+  .mission-label {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--signal-orange);
+    margin-bottom: 32px;
+  }
+
+  /* ==================== APPLICATIONS PLACEHOLDER ==================== */
+  .applications-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+
+  .app-placeholder {
+    aspect-ratio: 4/3;
+    background: rgba(37, 99, 235, 0.04);
+    border: 1px dashed rgba(148, 163, 184, 0.15);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .app-placeholder-label {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cool-gray);
+  }
+
+  /* ==================== FOOTER ==================== */
+  .footer {
+    padding: 60px 0;
+    border-top: 1px solid rgba(148, 163, 184, 0.08);
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-text {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cool-gray);
+  }
+
+  /* ==================== RESPONSIVE ==================== */
+  @media (max-width: 768px) {
+    .container { padding: 0 28px; }
+    .section { padding: 80px 0; }
+    h1 { font-size: 2.8rem; }
+    h2 { font-size: 2rem; }
+    .strategy-grid { grid-template-columns: 1fr; gap: 48px; }
+    .logo-grid { grid-template-columns: repeat(2, 1fr); }
+    .palette-grid { grid-template-columns: 1fr 1fr; }
+    .palette-swatch--primary { grid-column: span 2; }
+    .type-row { grid-template-columns: 1fr; gap: 20px; }
+    .voice-grid { grid-template-columns: 1fr; gap: 48px; }
+    .applications-grid { grid-template-columns: 1fr; }
+    .lockup-horizontal { flex-direction: column; }
+    .mission-block { padding: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-direction animate">Direction 01 of 05</div>
+      <h1>
+        <span class="animate animate--delay-1">Clinical</span>
+        <span class="animate animate--delay-2">Precision</span>
+      </h1>
+      <p class="hero-sub animate animate--delay-3">
+        A brand identity built on restraint, geometric clarity, and the confidence that comes from knowing exactly what you're doing. This is science, not sentiment.
+      </p>
+      <div class="hero-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STRATEGIC RATIONALE ==================== -->
+<section class="section section--light">
+  <div class="container">
+    <div class="section-label">Strategic Rationale</div>
+    <h2>The smartest people in the room<br>don't need to shout.</h2>
+    <p class="text-large" style="color: #64748B;">
+      The Kidney Cancer Fund exists in the space between academic discovery and commercial viability — the Valley of Death. This brand direction positions the fund as a precise, technically-minded institution that speaks the language of researchers and investors alike. No emotional appeals. No awareness ribbons. Just clarity, conviction, and capital.
+    </p>
+
+    <div class="strategy-grid">
+      <div class="strategy-item">
+        <div class="strategy-number">01</div>
+        <h3>Abstract, Not Literal</h3>
+        <p>The mark doesn't explain what we do. The work explains what we do. The mark makes sure you remember us. At this tier of research funding, credibility is earned through outcomes, not iconography.</p>
+      </div>
+      <div class="strategy-item">
+        <div class="strategy-number">02</div>
+        <h3>Convergence as Concept</h3>
+        <p>Two circles meeting — science and capital, discovery and delivery, the lab and the market. The negative space between them is the gap we exist to bridge. The Valley of Death, rendered as geometry.</p>
+      </div>
+      <div class="strategy-item">
+        <div class="strategy-number">03</div>
+        <h3>Restraint as Signal</h3>
+        <p>Every design choice communicates precision. Tight tracking, limited color, generous whitespace. When you're deploying millions into early-stage research, the brand should feel like a scalpel, not a billboard.</p>
+      </div>
+      <div class="strategy-item">
+        <div class="strategy-number">04</div>
+        <h3>Built for Science</h3>
+        <p>This brand needs to earn respect from researchers and clinicians. The visual language borrows from data visualization, academic publishing, and Swiss design tradition — not from the nonprofit sector.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== LOGO SYSTEM ==================== -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">Logo System</div>
+    <h2>Mark, wordmark,<br>& lockup</h2>
+    <p class="text-body">The logo system is built from three components: the convergence mark, the typographic wordmark, and their combined lockup. Each can function independently depending on context and scale.</p>
+  </div>
+
+  <!-- Mark explanation -->
+  <div class="container">
+    <div style="border-top: 1px solid rgba(148,163,184,0.1); padding-top: 60px; margin-top: 60px;">
+      <div class="section-label">The Convergence Mark</div>
+      <div class="strategy-grid" style="margin-top: 32px;">
+        <div>
+          <p class="text-large">Two circles, vertically stacked, with their intersection rendered as negative space — a lens-shaped void at the center.</p>
+          <p class="text-body" style="margin-top: 24px;">The upper circle represents scientific discovery. The lower, slightly larger circle represents the capital and infrastructure needed to bring that discovery to patients. The white space between them is the Valley of Death — the critical funding gap where promising research perishes without intervention.</p>
+          <p class="text-body" style="margin-top: 16px;">The fund exists in that gap. The mark doesn't illustrate a kidney. It illustrates a mission: convergence.</p>
+        </div>
+        <div style="display: flex; justify-content: center; align-items: center;">
+          <svg width="140" height="182" viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="42" r="40" fill="white" opacity="0.15"/>
+            <circle cx="50" cy="82" r="43" fill="white" opacity="0.15"/>
+            <!-- Annotations -->
+            <text x="50" y="30" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="4.5" letter-spacing="0.1em">DISCOVERY</text>
+            <text x="50" y="106" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="4.5" letter-spacing="0.1em">CAPITAL</text>
+            <!-- The intersection highlight -->
+            <path d="M 14.5,62 C 14.5,62 30,78 50,78 C 70,78 85.5,62 85.5,62 C 85.5,62 72,48 50,48 C 28,48 14.5,62 14.5,62 Z" fill="#F97316" opacity="0.9"/>
+            <text x="50" y="64" text-anchor="middle" fill="white" font-family="JetBrains Mono, monospace" font-size="3.8" font-weight="bold" letter-spacing="0.08em">THE FUND</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Primary lockup display -->
+  <div class="container">
+    <div style="display: flex; justify-content: center; padding: 100px 0;">
+      <div class="lockup">
+        <svg class="logo-svg logo-svg--large" viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <mask id="knockout-hero">
+              <rect width="100" height="130" fill="white"/>
+              <!-- Knockout the intersection -->
+              <clipPath id="clip-top-hero">
+                <circle cx="50" cy="42" r="40"/>
+              </clipPath>
+              <clipPath id="clip-bottom-hero">
+                <circle cx="50" cy="82" r="43"/>
+              </clipPath>
+            </mask>
+          </defs>
+          <!-- Top circle (smaller) -->
+          <circle cx="50" cy="42" r="40" fill="white"/>
+          <!-- Bottom circle (slightly larger) -->
+          <circle cx="50" cy="82" r="43" fill="white"/>
+          <!-- Knockout intersection: draw it in background color -->
+          <!-- We'll use a path approach: intersection area filled with transparent -->
+          <!-- Actually, simplest approach: overlay the intersection with a shape -->
+          <path d="
+            M 14.5,62 
+            C 14.5,62 30,78 50,78 
+            C 70,78 85.5,62 85.5,62
+            C 85.5,62 72,48 50,48
+            C 28,48 14.5,62 14.5,62 Z
+          " fill="#0A1628"/>
+        </svg>
+        <div class="wordmark">
+          <div class="wordmark-name">The Kidney Cancer Fund</div>
+          <div class="wordmark-sub">by Beemok Health Labs</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Horizontal lockup -->
+  <div class="container">
+    <div style="border-top: 1px solid rgba(148,163,184,0.1); padding-top: 60px; margin-top: 20px;">
+      <div class="section-label">Horizontal Lockup</div>
+      <div style="display: flex; justify-content: center; padding: 60px 0;">
+        <div class="lockup-horizontal">
+          <svg width="56" height="73" viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="42" r="40" fill="white"/>
+            <circle cx="50" cy="82" r="43" fill="white"/>
+            <path d="M 14.5,62 C 14.5,62 30,78 50,78 C 70,78 85.5,62 85.5,62 C 85.5,62 72,48 50,48 C 28,48 14.5,62 14.5,62 Z" fill="#0A1628"/>
+          </svg>
+          <div class="lockup-divider"></div>
+          <div class="wordmark" style="text-align: left; margin-top: 0;">
+            <div class="wordmark-name" style="font-size: 1.15rem; letter-spacing: 0.15em;">The Kidney Cancer Fund</div>
+            <div class="wordmark-sub" style="font-size: 0.6rem;">by Beemok Health Labs</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Logo on backgrounds grid -->
+  <div class="container">
+    <div style="border-top: 1px solid rgba(148,163,184,0.1); padding-top: 60px; margin-top: 40px;">
+      <div class="section-label">Mark on Backgrounds</div>
+    </div>
+  </div>
+  <div class="container" style="max-width: 1200px; padding: 0;">
+    <div class="logo-grid">
+      <!-- White background -->
+      <div class="logo-grid-item logo-grid-item--white">
+        <svg width="64" height="83" viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="42" r="40" fill="#0A1628"/>
+          <circle cx="50" cy="82" r="43" fill="#0A1628"/>
+          <path d="M 14.5,62 C 14.5,62 30,78 50,78 C 70,78 85.5,62 85.5,62 C 85.5,62 72,48 50,48 C 28,48 14.5,62 14.5,62 Z" fill="#FFFFFF"/>
+        </svg>
+        <span class="logo-grid-label">On White</span>
+      </div>
+      <!-- Navy background -->
+      <div class="logo-grid-item logo-grid-item--navy">
+        <svg width="64" height="83" viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="42" r="40" fill="#FFFFFF"/>
+          <circle cx="50" cy="82" r="43" fill="#FFFFFF"/>
+          <path d="M 14.5,62 C 14.5,62 30,78 50,78 C 70,78 85.5,62 85.5,62 C 85.5,62 72,48 50,48 C 28,48 14.5,62 14.5,62 Z" fill="#0A1628"/>
+        </svg>
+        <span class="logo-grid-label">On Navy</span>
+      </div>
+      <!-- Clinical blue background -->
+      <div class="logo-grid-item logo-grid-item--blue">
+        <svg width="64" height="83" viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="42" r="40" fill="#FFFFFF"/>
+          <circle cx="50" cy="82" r="43" fill="#FFFFFF"/>
+          <path d="M 14.5,62 C 14.5,62 30,78 50,78 C 70,78 85.5,62 85.5,62 C 85.5,62 72,48 50,48 C 28,48 14.5,62 14.5,62 Z" fill="#2563EB"/>
+        </svg>
+        <span class="logo-grid-label">On Blue</span>
+      </div>
+      <!-- Light wash -->
+      <div class="logo-grid-item logo-grid-item--wash">
+        <svg width="64" height="83" viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="42" r="40" fill="#0A1628"/>
+          <circle cx="50" cy="82" r="43" fill="#0A1628"/>
+          <path d="M 14.5,62 C 14.5,62 30,78 50,78 C 70,78 85.5,62 85.5,62 C 85.5,62 72,48 50,48 C 28,48 14.5,62 14.5,62 Z" fill="#F1F5F9"/>
+        </svg>
+        <span class="logo-grid-label">On Wash</span>
+      </div>
+      <!-- Deep dark -->
+      <div class="logo-grid-item logo-grid-item--dark">
+        <svg width="64" height="83" viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="42" r="40" fill="#FFFFFF"/>
+          <circle cx="50" cy="82" r="43" fill="#FFFFFF"/>
+          <path d="M 14.5,62 C 14.5,62 30,78 50,78 C 70,78 85.5,62 85.5,62 C 85.5,62 72,48 50,48 C 28,48 14.5,62 14.5,62 Z" fill="#060D1A"/>
+        </svg>
+        <span class="logo-grid-label">On Dark</span>
+      </div>
+      <!-- Orange accent -->
+      <div class="logo-grid-item logo-grid-item--orange">
+        <svg width="64" height="83" viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="42" r="40" fill="#FFFFFF"/>
+          <circle cx="50" cy="82" r="43" fill="#FFFFFF"/>
+          <path d="M 14.5,62 C 14.5,62 30,78 50,78 C 70,78 85.5,62 85.5,62 C 85.5,62 72,48 50,48 C 28,48 14.5,62 14.5,62 Z" fill="#F97316"/>
+        </svg>
+        <span class="logo-grid-label">On Orange</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== COLOR PALETTE ==================== -->
+<section class="section section--light">
+  <div class="container">
+    <div class="section-label">Color Palette</div>
+    <h2>Precision requires<br>discipline in color.</h2>
+    <p class="text-body">The palette is dominated by deep navy and white, with clinical blue as a functional accent and signal orange reserved for moments that demand attention. Orange is earned, not given freely.</p>
+  </div>
+
+  <div class="container" style="max-width: 1200px; padding: 0; margin-top: 60px;">
+    <div class="palette-grid">
+      <!-- Primary: Deep Navy -->
+      <div class="palette-swatch palette-swatch--primary" style="background: #0A1628; color: white;">
+        <span class="swatch-role">Primary — 60%</span>
+        <span class="swatch-name">Deep Navy</span>
+        <span class="swatch-hex">#0A1628</span>
+      </div>
+      <!-- Clinical Blue -->
+      <div class="palette-swatch" style="background: #2563EB; color: white;">
+        <span class="swatch-role">Secondary — 20%</span>
+        <span class="swatch-name">Clinical Blue</span>
+        <span class="swatch-hex">#2563EB</span>
+      </div>
+      <!-- Signal Orange -->
+      <div class="palette-swatch" style="background: #F97316; color: white;">
+        <span class="swatch-role">Accent — 10%</span>
+        <span class="swatch-name">Signal Orange</span>
+        <span class="swatch-hex">#F97316</span>
+      </div>
+      <!-- Cool Gray -->
+      <div class="palette-swatch" style="background: #94A3B8; color: white;">
+        <span class="swatch-role">Neutral</span>
+        <span class="swatch-name">Cool Gray</span>
+        <span class="swatch-hex">#94A3B8</span>
+      </div>
+      <!-- Light Wash -->
+      <div class="palette-swatch" style="background: #F1F5F9; color: #0A1628;">
+        <span class="swatch-role">Neutral</span>
+        <span class="swatch-name">Light Wash</span>
+        <span class="swatch-hex">#F1F5F9</span>
+      </div>
+      <!-- White -->
+      <div class="palette-swatch" style="background: #FFFFFF; color: #0A1628; border: 1px solid #E2E8F0;">
+        <span class="swatch-role">Neutral</span>
+        <span class="swatch-name">White</span>
+        <span class="swatch-hex">#FFFFFF</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TYPOGRAPHY ==================== -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">Typography</div>
+    <h2>Geometric clarity.<br>No ornament.</h2>
+    <p class="text-body">DM Sans provides the geometric precision needed for headlines and display text. Source Sans 3 handles body copy with quiet professionalism. JetBrains Mono adds a technical layer for data, labels, and metadata.</p>
+
+    <div class="type-specimen">
+      <!-- DM Sans -->
+      <div class="type-row">
+        <div class="type-meta">
+          DM Sans<br>
+          Display / Headlines<br>
+          Light 300 — Bold 700
+        </div>
+        <div>
+          <div class="type-sample-display">Accelerating a cure through strategic capital.</div>
+          <div class="type-sample-display-bold" style="margin-top: 24px;">The Valley of Death</div>
+        </div>
+      </div>
+      <!-- Source Sans 3 -->
+      <div class="type-row">
+        <div class="type-meta">
+          Source Sans 3<br>
+          Body / Long-form<br>
+          Light 300 — Semibold 600
+        </div>
+        <div>
+          <div class="type-sample-body">Brilliant scientific discoveries are made in academic labs every day. However, most of these breakthroughs never reach patients. They perish in the Valley of Death — the critical funding gap between a promising idea and the proof-of-concept data needed to attract large-scale commercial investment. This is where we live.</div>
+        </div>
+      </div>
+      <!-- JetBrains Mono -->
+      <div class="type-row">
+        <div class="type-meta">
+          JetBrains Mono<br>
+          Labels / Data / Meta<br>
+          Light 300 — Regular 400
+        </div>
+        <div>
+          <div class="type-sample-mono">
+            SECTION 01 — STRATEGIC RATIONALE<br>
+            Grant Amount: $2,450,000 USD<br>
+            Principal Investigator: Dr. Sarah Chen<br>
+            Phase: Preclinical Development<br>
+            Status: Active — Q3 2025 Review Pending
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Type Scale -->
+    <div class="type-scale">
+      <div class="type-scale-row">
+        <span class="type-scale-label">Display</span>
+        <span style="font-family: var(--font-display); font-size: 3rem; font-weight: 300; letter-spacing: -0.02em;">Bridging the Gap</span>
+      </div>
+      <div class="type-scale-row">
+        <span class="type-scale-label">H1</span>
+        <span style="font-family: var(--font-display); font-size: 2.25rem; font-weight: 300; letter-spacing: -0.02em;">Strategic Focus Areas</span>
+      </div>
+      <div class="type-scale-row">
+        <span class="type-scale-label">H2</span>
+        <span style="font-family: var(--font-display); font-size: 1.5rem; font-weight: 400;">Investment Criteria</span>
+      </div>
+      <div class="type-scale-row">
+        <span class="type-scale-label">H3</span>
+        <span style="font-family: var(--font-display); font-size: 1rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;">Proof-of-Concept Studies</span>
+      </div>
+      <div class="type-scale-row">
+        <span class="type-scale-label">Body</span>
+        <span style="font-family: var(--font-body); font-size: 1rem; font-weight: 300;">Our mission is to be the catalyst that bridges this gap between discovery and delivery.</span>
+      </div>
+      <div class="type-scale-row">
+        <span class="type-scale-label">Caption</span>
+        <span style="font-family: var(--font-mono); font-size: 0.7rem; font-weight: 300; letter-spacing: 0.1em; text-transform: uppercase;">Figure 3.2 — Phase II Clinical Outcomes</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== VOICE & FEEL ==================== -->
+<section class="section section--wash">
+  <div class="container">
+    <div class="section-label">Voice & Tone</div>
+    <h2>Direct. Precise.<br>Never sentimental.</h2>
+    <p class="text-body">The voice is that of a brilliant colleague — someone who respects your intelligence, wastes no words, and speaks with quiet authority. We inform, we don't plead. We invest, we don't donate. We accelerate, we don't hope.</p>
+
+    <div class="voice-grid">
+      <div class="voice-do">
+        <div class="voice-label">This sounds like us</div>
+        <div class="voice-example">"We provide the strategic capital needed to advance projects through the highest-risk phases of development."</div>
+        <div class="voice-example">"Our portfolio targets the critical inflection points where promising research can become viable therapeutics."</div>
+        <div class="voice-example">"Translational research. Preclinical development. This is where we live."</div>
+      </div>
+      <div class="voice-dont">
+        <div class="voice-label">This doesn't sound like us</div>
+        <div class="voice-example">"Together, we can make a difference in the fight against kidney cancer."</div>
+        <div class="voice-example">"Every dollar brings us one step closer to hope."</div>
+        <div class="voice-example">"Join our family of supporters who believe in a world without cancer."</div>
+      </div>
+    </div>
+
+    <!-- Mission -->
+    <div class="mission-block">
+      <div class="mission-label">Our Mission</div>
+      <div class="mission-text">To catalyze research and collaborations to accelerate a cure for kidney cancer.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== APPLICATIONS ==================== -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">Applications</div>
+    <h2>In the world.</h2>
+    <p class="text-body">Placeholder area for mockups — business cards, letterhead, website, presentation decks, grant documentation. Upload final mockup images to replace these frames.</p>
+
+    <div class="applications-grid">
+      <div class="app-placeholder" style="padding:0;overflow:hidden;">
+        <img src="card-1.png" alt="Business Card Mockup" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div class="app-placeholder">
+        <svg width="24" height="24" fill="none" stroke="#94A3B8" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/></svg>
+        <span class="app-placeholder-label">Letterhead</span>
+      </div>
+      <div class="app-placeholder">
+        <svg width="24" height="24" fill="none" stroke="#94A3B8" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/></svg>
+        <span class="app-placeholder-label">Website Hero</span>
+      </div>
+      <div class="app-placeholder">
+        <svg width="24" height="24" fill="none" stroke="#94A3B8" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/></svg>
+        <span class="app-placeholder-label">Grant Document</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-text">The Kidney Cancer Fund — Brand Identity Direction 01</span>
+      <span class="footer-text">Confidential — Beemok Health Labs</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

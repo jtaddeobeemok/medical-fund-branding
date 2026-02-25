@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brand Identity Exploration | The Kidney Cancer Fund</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    background: #0a0a0a;
+    font-family: 'JetBrains Mono', monospace;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── NAV BAR ─── */
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    background: rgba(10, 10, 10, 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 0 2px;
+  }
+
+  .nav-tabs {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+  }
+
+  .nav-tab {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    font-size: 10.5px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+    transition: color 0.25s ease;
+    white-space: nowrap;
+    user-select: none;
+    text-transform: uppercase;
+  }
+
+  .nav-tab:hover {
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .nav-tab.active {
+    color: rgba(255, 255, 255, 0.88);
+  }
+
+  .nav-tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 16px;
+    right: 16px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.55);
+  }
+
+  .nav-tab .tab-num {
+    color: rgba(255, 255, 255, 0.18);
+    margin-right: 6px;
+    font-weight: 300;
+    font-size: 9.5px;
+    transition: color 0.25s ease;
+  }
+
+  .nav-tab.active .tab-num {
+    color: rgba(255, 255, 255, 0.45);
+  }
+
+  .nav-separator {
+    width: 1px;
+    height: 14px;
+    background: rgba(255, 255, 255, 0.08);
+    flex-shrink: 0;
+  }
+
+  /* ─── ARROW KEYS HINT ─── */
+  .nav-hint {
+    margin-left: auto;
+    padding-right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 9px;
+    color: rgba(255, 255, 255, 0.15);
+    letter-spacing: 0.03em;
+    flex-shrink: 0;
+  }
+
+  .nav-hint kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 3px;
+    font-size: 9px;
+    font-family: inherit;
+    color: rgba(255, 255, 255, 0.22);
+  }
+
+  /* ─── SLIDESHOW TRACK ─── */
+  .slideshow {
+    position: fixed;
+    top: 42px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .panel {
+    flex: 0 0 100vw;
+    width: 100vw;
+    height: calc(100vh - 42px);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .panel iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+    background: #fff;
+  }
+
+  /* ─── PROGRESS BAR ─── */
+  .progress-track {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.04);
+    z-index: 1000;
+  }
+
+  .progress-bar {
+    height: 100%;
+    background: rgba(255, 255, 255, 0.18);
+    transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* ─── PANEL EDGE ARROWS ─── */
+  .panel-arrow {
+    position: fixed;
+    top: 42px;
+    bottom: 0;
+    width: 48px;
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .panel-arrow:hover {
+    opacity: 1 !important;
+  }
+
+  .panel-arrow.visible {
+    opacity: 0.25;
+  }
+
+  .panel-arrow--left {
+    left: 0;
+    background: linear-gradient(to right, rgba(0,0,0,0.3), transparent);
+  }
+
+  .panel-arrow--right {
+    right: 0;
+    background: linear-gradient(to left, rgba(0,0,0,0.3), transparent);
+  }
+
+  .panel-arrow svg {
+    width: 18px;
+    height: 18px;
+    stroke: rgba(255, 255, 255, 0.7);
+    stroke-width: 1.5;
+    fill: none;
+  }
+
+  /* ─── LOADING ─── */
+  .panel-loader {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #111;
+    z-index: 2;
+    transition: opacity 0.4s ease;
+  }
+
+  .panel-loader.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .panel-loader-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    animation: pulse 1.2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 0.7; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-tabs">
+    <div class="nav-tab active" data-index="0">Brief</div>
+    <div class="nav-separator"></div>
+    <div class="nav-tab" data-index="1"><span class="tab-num">01</span>Clinical Precision</div>
+    <div class="nav-separator"></div>
+    <div class="nav-tab" data-index="2"><span class="tab-num">02</span>Warm Authority</div>
+    <div class="nav-separator"></div>
+    <div class="nav-tab" data-index="3"><span class="tab-num">03</span>Bold Disruptor</div>
+    <div class="nav-separator"></div>
+    <div class="nav-tab" data-index="4"><span class="tab-num">04</span>Organic / Human</div>
+    <div class="nav-separator"></div>
+    <div class="nav-tab" data-index="5"><span class="tab-num">05</span>Heritage Institution</div>
+    <div class="nav-hint"><kbd>&larr;</kbd><kbd>&rarr;</kbd></div>
+  </div>
+</nav>
+
+<!-- EDGE ARROWS -->
+<div class="panel-arrow panel-arrow--left" id="arrowLeft">
+  <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+</div>
+<div class="panel-arrow panel-arrow--right visible" id="arrowRight">
+  <svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg>
+</div>
+
+<!-- PANELS -->
+<div class="slideshow" id="slideshow">
+  <div class="panel" data-src="brand-guide-intro.html">
+    <div class="panel-loader"><div class="panel-loader-dot"></div></div>
+  </div>
+  <div class="panel" data-src="brand-guide-direction1.html">
+    <div class="panel-loader"><div class="panel-loader-dot"></div></div>
+  </div>
+  <div class="panel" data-src="brand-guide-direction2.html">
+    <div class="panel-loader"><div class="panel-loader-dot"></div></div>
+  </div>
+  <div class="panel" data-src="brand-guide-direction3.html">
+    <div class="panel-loader"><div class="panel-loader-dot"></div></div>
+  </div>
+  <div class="panel" data-src="brand-guide-direction4.html">
+    <div class="panel-loader"><div class="panel-loader-dot"></div></div>
+  </div>
+  <div class="panel" data-src="brand-guide-direction5.html">
+    <div class="panel-loader"><div class="panel-loader-dot"></div></div>
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-track">
+  <div class="progress-bar" id="progressBar" style="width: 16.66%"></div>
+</div>
+
+<script>
+(function () {
+  const slideshow = document.getElementById('slideshow');
+  const panels = Array.from(document.querySelectorAll('.panel'));
+  const tabs = Array.from(document.querySelectorAll('.nav-tab'));
+  const progressBar = document.getElementById('progressBar');
+  const arrowLeft = document.getElementById('arrowLeft');
+  const arrowRight = document.getElementById('arrowRight');
+  const TOTAL = panels.length;
+
+  let currentIndex = 0;
+  let isAnimating = false;
+
+  // ─── LOAD IFRAMES ───
+  // Load current + adjacent panels eagerly, rest lazily
+  function loadPanel(index) {
+    const panel = panels[index];
+    if (panel.querySelector('iframe')) return; // already loaded
+    const src = panel.dataset.src;
+    if (!src) return;
+
+    const iframe = document.createElement('iframe');
+    iframe.src = src;
+    iframe.setAttribute('loading', index <= 1 ? 'eager' : 'lazy');
+    iframe.setAttribute('sandbox', 'allow-same-origin allow-scripts allow-popups');
+    iframe.addEventListener('load', () => {
+      const loader = panel.querySelector('.panel-loader');
+      if (loader) loader.classList.add('hidden');
+    });
+    panel.appendChild(iframe);
+  }
+
+  // Pre-load first 2 panels immediately, rest on demand or after idle
+  loadPanel(0);
+  loadPanel(1);
+
+  // Load remaining panels after a short delay
+  setTimeout(() => {
+    for (let i = 2; i < TOTAL; i++) loadPanel(i);
+  }, 800);
+
+  // ─── NAVIGATE ───
+  function goTo(index, smooth = true) {
+    if (index < 0 || index >= TOTAL || index === currentIndex) return;
+    if (isAnimating) return;
+
+    isAnimating = true;
+    currentIndex = index;
+
+    // Ensure target panel is loaded
+    loadPanel(index);
+    if (index + 1 < TOTAL) loadPanel(index + 1);
+
+    // Move track
+    slideshow.style.transition = smooth
+      ? 'transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)'
+      : 'none';
+    slideshow.style.transform = `translateX(-${index * 100}vw)`;
+
+    // Update tabs
+    tabs.forEach(t => t.classList.remove('active'));
+    tabs[index].classList.add('active');
+
+    // Update progress
+    progressBar.style.width = `${((index + 1) / TOTAL) * 100}%`;
+
+    // Update arrows
+    arrowLeft.classList.toggle('visible', index > 0);
+    arrowRight.classList.toggle('visible', index < TOTAL - 1);
+
+    setTimeout(() => { isAnimating = false; }, smooth ? 620 : 20);
+  }
+
+  // ─── TAB CLICKS ───
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const idx = parseInt(tab.dataset.index, 10);
+      goTo(idx);
+    });
+  });
+
+  // ─── ARROW CLICKS ───
+  arrowLeft.addEventListener('click', () => goTo(currentIndex - 1));
+  arrowRight.addEventListener('click', () => goTo(currentIndex + 1));
+
+  // ─── KEYBOARD ───
+  // Only navigate horizontally if the active panel's iframe is scrolled to
+  // the very top or very bottom (so arrow keys don't fight vertical scrolling)
+  function getIframeScroll(index) {
+    const iframe = panels[index]?.querySelector('iframe');
+    if (!iframe) return { atTop: true, atBottom: true };
+    try {
+      const doc = iframe.contentDocument || iframe.contentWindow.document;
+      const scrollTop = doc.documentElement.scrollTop || doc.body.scrollTop;
+      const scrollHeight = doc.documentElement.scrollHeight || doc.body.scrollHeight;
+      const clientHeight = doc.documentElement.clientHeight || doc.body.clientHeight;
+      const atTop = scrollTop <= 2;
+      const atBottom = scrollTop + clientHeight >= scrollHeight - 2;
+      return { atTop, atBottom };
+    } catch (e) {
+      // Cross-origin fallback — allow navigation
+      return { atTop: true, atBottom: true };
+    }
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') {
+      const { atTop } = getIframeScroll(currentIndex);
+      if (atTop) {
+        e.preventDefault();
+        goTo(currentIndex - 1);
+      }
+    }
+    if (e.key === 'ArrowRight') {
+      const { atBottom, atTop } = getIframeScroll(currentIndex);
+      if (atBottom || atTop) {
+        e.preventDefault();
+        goTo(currentIndex + 1);
+      }
+    }
+  });
+
+  // ─── TOUCH / SWIPE ───
+  let touchStartX = 0;
+  let touchStartY = 0;
+
+  document.addEventListener('touchstart', (e) => {
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+  document.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    // Only if horizontal swipe is dominant and significant
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      if (dx < 0) goTo(currentIndex + 1);
+      else goTo(currentIndex - 1);
+    }
+  }, { passive: true });
+
+  // ─── INITIAL STATE ───
+  arrowLeft.classList.remove('visible');
+})();
+</script>
+</body>
+</html>

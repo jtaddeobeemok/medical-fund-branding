@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brand Identity Exploration | The Kidney Cancer Fund</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #111111;
+    --dark: #1A1A1A;
+    --mid: #666666;
+    --light: #999999;
+    --lighter: #CCCCCC;
+    --wash: #F5F5F5;
+    --white: #FFFFFF;
+    --accent: #E8722A;
+
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background: var(--white);
+    color: var(--black);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 60px;
+  }
+
+  .section {
+    padding: 120px 0;
+    position: relative;
+  }
+
+  .section--dark {
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .section--wash {
+    background: var(--wash);
+  }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 300;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--light);
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--lighter);
+  }
+
+  .section--dark .section-label {
+    color: #555;
+  }
+
+  .section--dark .section-label::before {
+    background: #333;
+  }
+
+  /* ==================== ANIMATIONS ==================== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes lineGrow {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+
+  .animate {
+    opacity: 0;
+    animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .animate--delay-1 { animation-delay: 0.15s; }
+  .animate--delay-2 { animation-delay: 0.3s; }
+  .animate--delay-3 { animation-delay: 0.5s; }
+  .animate--delay-4 { animation-delay: 0.7s; }
+
+  /* ==================== HERO ==================== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: var(--black);
+    color: var(--white);
+    position: relative;
+  }
+
+  .hero-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 300;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 48px;
+  }
+
+  .hero h1 {
+    font-family: var(--font-body);
+    font-size: 3.5rem;
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    max-width: 700px;
+    margin-bottom: 48px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 48px;
+    margin-top: 60px;
+  }
+
+  .hero-meta-item {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #555;
+    line-height: 2;
+  }
+
+  .hero-meta-value {
+    color: #888;
+    font-weight: 400;
+  }
+
+  .hero-line {
+    width: 0;
+    height: 1px;
+    background: #333;
+    margin-top: 60px;
+    animation: lineGrow 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.8s forwards;
+  }
+
+  /* ==================== CONTENT ==================== */
+  h2 {
+    font-family: var(--font-body);
+    font-size: 2.2rem;
+    font-weight: 300;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    margin-bottom: 32px;
+    max-width: 600px;
+  }
+
+  .section--dark h2 {
+    color: var(--white);
+  }
+
+  h3 {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    color: var(--black);
+  }
+
+  .section--dark h3 {
+    color: var(--white);
+  }
+
+  p {
+    font-size: 1rem;
+    line-height: 1.8;
+    font-weight: 300;
+    color: var(--mid);
+    max-width: 620px;
+  }
+
+  .section--dark p {
+    color: #777;
+  }
+
+  .text-large {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    max-width: 640px;
+  }
+
+  /* Brief grid */
+  .brief-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-top: 60px;
+  }
+
+  .brief-item {
+    border-top: 1px solid #E0E0E0;
+    padding-top: 28px;
+  }
+
+  .section--dark .brief-item {
+    border-top-color: #282828;
+  }
+
+  .brief-item p {
+    font-size: 0.95rem;
+    margin-top: 8px;
+  }
+
+  /* Mission callout */
+  .mission-callout {
+    margin-top: 80px;
+    padding: 60px;
+    border: 1px solid #E0E0E0;
+    position: relative;
+  }
+
+  .section--dark .mission-callout {
+    border-color: #282828;
+  }
+
+  .mission-callout::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 60px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .mission-callout-label {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+  }
+
+  .mission-callout-text {
+    font-family: var(--font-body);
+    font-size: 1.6rem;
+    font-weight: 300;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    max-width: 600px;
+  }
+
+  .section--dark .mission-callout-text {
+    color: var(--white);
+  }
+
+  /* Valley of Death explanation */
+  .vod-block {
+    margin-top: 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .vod-visual {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 8px;
+  }
+
+  .vod-bar {
+    height: 40px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .vod-bar--discovery {
+    background: #E8E8E8;
+    color: var(--mid);
+    width: 100%;
+  }
+
+  .vod-bar--valley {
+    background: var(--accent);
+    color: white;
+    width: 40%;
+    margin: 4px 0;
+    margin-left: 30%;
+  }
+
+  .vod-bar--commercial {
+    background: #E8E8E8;
+    color: var(--mid);
+    width: 100%;
+  }
+
+  /* Directions preview */
+  .directions-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 3px;
+    margin-top: 60px;
+  }
+
+  .direction-card {
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;
+    min-height: 200px;
+  }
+
+  .direction-card-number {
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    opacity: 0.5;
+  }
+
+  .direction-card-name {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+
+  .direction-card-desc {
+    font-size: 0.8rem;
+    font-weight: 300;
+    line-height: 1.6;
+    margin-top: auto;
+    opacity: 0.6;
+  }
+
+  .direction-card--1 {
+    background: #0A1628;
+    color: #FFFFFF;
+  }
+
+  .direction-card--2 {
+    background: #1E3A5F;
+    color: #FFFFFF;
+  }
+
+  .direction-card--3 {
+    background: #FFFFFF;
+    color: #0D0D0D;
+    border: 1px solid #E0E0E0;
+  }
+
+  .direction-card--4 {
+    background: #FFF8F0;
+    color: #2E6B9E;
+  }
+
+  .direction-card--5 {
+    background: #0F2044;
+    color: #C5963A;
+  }
+
+  /* Audience tags */
+  .audience-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 32px;
+  }
+
+  .audience-tag {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border: 1px solid #DDD;
+    color: var(--mid);
+  }
+
+  .section--dark .audience-tag {
+    border-color: #333;
+    color: #777;
+  }
+
+  /* CTA */
+  .cta-block {
+    text-align: center;
+    padding: 40px 0;
+  }
+
+  .cta-text {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #555;
+  }
+
+  .cta-arrow {
+    display: block;
+    margin-top: 24px;
+    font-size: 1.5rem;
+    color: #555;
+    animation: fadeUp 1s ease-in-out infinite alternate;
+  }
+
+  /* ==================== FOOTER ==================== */
+  .footer {
+    padding: 40px 0;
+    border-top: 1px solid #E8E8E8;
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-text {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--light);
+  }
+
+  @media (max-width: 768px) {
+    .container { padding: 0 28px; }
+    .section { padding: 80px 0; }
+    .hero h1 { font-size: 2.2rem; }
+    h2 { font-size: 1.8rem; }
+    .brief-grid { grid-template-columns: 1fr; gap: 40px; }
+    .vod-block { grid-template-columns: 1fr; gap: 40px; }
+    .directions-grid { grid-template-columns: 1fr; }
+    .hero-meta { flex-direction: column; gap: 16px; }
+    .mission-callout { padding: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-label animate">Brand Identity Exploration</div>
+    <h1 class="animate animate--delay-1">Five directions for<br><em>The Kidney Cancer Fund</em></h1>
+    <p class="animate animate--delay-2" style="color: #666; max-width: 520px;">
+      A presentation of brand identity concepts for the new Beemok Health Labs initiative — from strategic rationale to visual systems. Each direction is a complete brand world. One will become the foundation.
+    </p>
+
+    <div class="hero-meta animate animate--delay-3">
+      <div class="hero-meta-item">
+        Prepared for<br>
+        <span class="hero-meta-value">Beemok Capital Leadership</span>
+      </div>
+      <div class="hero-meta-item">
+        Date<br>
+        <span class="hero-meta-value">February 2026</span>
+      </div>
+      <div class="hero-meta-item">
+        Status<br>
+        <span class="hero-meta-value">Internal Review</span>
+      </div>
+    </div>
+
+    <div class="hero-line"></div>
+  </div>
+</section>
+
+<!-- ==================== THE BRIEF ==================== -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">What We Heard</div>
+    <h2>The fund needs an identity that matches the seriousness of the mission.</h2>
+    <p class="text-large">The Kidney Cancer Fund by Beemok Health Labs exists to do one thing: bridge the Valley of Death — the critical funding gap between academic discovery and commercial viability — for kidney cancer research. The brand must serve that mission across multiple audiences and earn credibility from day one.</p>
+
+    <div class="brief-grid">
+      <div class="brief-item">
+        <h3>The Problem</h3>
+        <p>Brilliant scientific discoveries die in the Valley of Death every year — the gap between a promising idea and the proof-of-concept data needed to attract large-scale commercial investment. Most cancer research funding goes to basic science or late-stage trials. Almost nothing goes to the critical middle phase.</p>
+      </div>
+      <div class="brief-item">
+        <h3>The Fund's Role</h3>
+        <p>The Kidney Cancer Fund provides strategic capital to advance translational research through this highest-risk phase. It's not a charity in the traditional sense — it's a catalytic investment vehicle designed to de-risk promising science so that commercial capital can take it the rest of the way.</p>
+      </div>
+      <div class="brief-item">
+        <h3>Brand Requirements</h3>
+        <p>The identity must work across a wide spectrum: grant applications, board presentations, donor events, research publications, and a public-facing website. It needs to feel credible to scientists, compelling to donors, and trustworthy to patients and families.</p>
+      </div>
+      <div class="brief-item">
+        <h3>What We're Not</h3>
+        <p>We are not an awareness campaign. We are not a patient support group. We are not a traditional nonprofit asking for donations. We are a strategic fund deploying capital into the hardest, most important phase of drug development. The brand should reflect that distinction.</p>
+      </div>
+    </div>
+
+    <div class="mission-callout">
+      <div class="mission-callout-label">Mission Statement</div>
+      <div class="mission-callout-text">To catalyze research and collaborations to accelerate a cure for kidney cancer.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== THE VALLEY OF DEATH ==================== -->
+<section class="section section--wash">
+  <div class="container">
+    <div class="section-label">Core Concept</div>
+    <h2>The Valley of Death</h2>
+
+    <div class="vod-block">
+      <div>
+        <p class="text-large" style="color: var(--black);">Every brand direction in this presentation is built around the same strategic truth: the fund exists in the gap where others won't go.</p>
+        <p style="margin-top: 20px;">Academic labs produce discoveries. Commercial investors fund proven therapies. But between discovery and proof-of-concept lies a funding desert — too risky for venture capital, too applied for academic grants. This is where promising kidney cancer research goes to die. And this is exactly where the fund operates.</p>
+        <p style="margin-top: 16px;">Each of the five directions that follow interprets this positioning differently — through abstraction, warmth, aggression, empathy, or permanence — but all share this strategic foundation.</p>
+      </div>
+      <div class="vod-visual">
+        <div class="vod-bar vod-bar--discovery">Academic Discovery</div>
+        <div class="vod-bar vod-bar--valley">← The Fund →</div>
+        <div class="vod-bar vod-bar--commercial">Commercial Investment</div>
+        <p style="font-family: var(--font-mono); font-size: 0.55rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--light); margin-top: 16px; text-align: center;">The Valley of Death</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== AUDIENCES ==================== -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">Who We're Talking To</div>
+    <h2>One brand, many audiences.</h2>
+    <p>The identity must resonate across a diverse set of stakeholders — each with different expectations, vocabularies, and levels of familiarity with the mission.</p>
+
+    <div class="audience-grid">
+      <span class="audience-tag">Beemok Leadership</span>
+      <span class="audience-tag">Board of Directors</span>
+      <span class="audience-tag">Medical Advisory Board</span>
+      <span class="audience-tag">Research Scientists</span>
+      <span class="audience-tag">Grant Applicants</span>
+      <span class="audience-tag">Institutional Donors</span>
+      <span class="audience-tag">Individual Donors</span>
+      <span class="audience-tag">Patients & Families</span>
+      <span class="audience-tag">Biotech / Pharma Partners</span>
+      <span class="audience-tag">Charleston Community</span>
+      <span class="audience-tag">Media & Press</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FIVE DIRECTIONS PREVIEW ==================== -->
+<section class="section section--dark">
+  <div class="container">
+    <div class="section-label">What Follows</div>
+    <h2>Five directions.<br>Five brand worlds.</h2>
+    <p>Each direction includes a complete brand system: strategic rationale, logo mark, color palette, typography, voice and tone, and application placeholders. They are presented not as options on a spectrum but as distinct answers to the same question: <em style="color: #999;">what should this fund feel like?</em></p>
+
+    <div class="directions-grid">
+      <div class="direction-card direction-card--1">
+        <div class="direction-card-number">Direction 01</div>
+        <div class="direction-card-name">Clinical Precision</div>
+        <div class="direction-card-desc">MIT research lab. Geometric, restrained, Swiss-influenced. The mark doesn't explain — the work explains.</div>
+      </div>
+      <div class="direction-card direction-card--2">
+        <div class="direction-card-number">Direction 02</div>
+        <div class="direction-card-name">Warm Authority</div>
+        <div class="direction-card-desc">Ford Foundation with better taste. Credible and human. Serif warmth, institutional weight.</div>
+      </div>
+      <div class="direction-card direction-card--3">
+        <div class="direction-card-number">Direction 03</div>
+        <div class="direction-card-name">Bold Disruptor</div>
+        <div class="direction-card-desc">VC fund energy. Heavy type, electric blue, KCF monogram. We write big checks.</div>
+      </div>
+      <div class="direction-card direction-card--4">
+        <div class="direction-card-number">Direction 04</div>
+        <div class="direction-card-name">Organic / Human</div>
+        <div class="direction-card-desc">Hope at 2am. Patient-centered, empathy-first. Soft but never weak.</div>
+      </div>
+      <div class="direction-card direction-card--5">
+        <div class="direction-card-number">Direction 05</div>
+        <div class="direction-card-name">Heritage Institution</div>
+        <div class="direction-card-desc">Still respected in 2075. Midnight and gold. Carved into limestone.</div>
+      </div>
+    </div>
+
+    <div class="cta-block" style="margin-top: 80px;">
+      <div class="cta-text">Scroll right to begin</div>
+      <span class="cta-arrow">→</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-text">The Kidney Cancer Fund — Brand Identity Exploration</span>
+      <span class="footer-text">Confidential — Beemok Health Labs — February 2026</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
